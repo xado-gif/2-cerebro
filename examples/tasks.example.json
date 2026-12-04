@@ -1,0 +1,123 @@
+{
+ "projects": [
+  {
+   "id": "site",
+   "name": "Projeto Site",
+   "status": "ativo",
+   "area": "Tecnologia",
+   "node": "proj_site",
+   "color": "#3b6bff",
+   "phases": [
+    "Planejar",
+    "Construir",
+    "Publicar"
+   ],
+   "sens": "interna",
+   "note": ""
+  },
+  {
+   "id": "app",
+   "name": "Projeto App",
+   "status": "planejamento",
+   "area": "Negócios",
+   "node": "proj_app",
+   "color": "#18a4d6",
+   "phases": [
+    "Validar",
+    "Protótipo"
+   ],
+   "sens": "interna",
+   "note": ""
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t01",
+   "project": "site",
+   "phase": "Planejar",
+   "title": "Definir páginas do site",
+   "status": "done",
+   "src": "CONFIRMADO",
+   "p": 2,
+   "node": "proj_site",
+   "note": ""
+  },
+  {
+   "id": "t02",
+   "project": "site",
+   "phase": "Planejar",
+   "title": "Escolher domínio",
+   "status": "doing",
+   "src": "DECLARADO",
+   "p": 1,
+   "node": "proj_site",
+   "note": ""
+  },
+  {
+   "id": "t03",
+   "project": "site",
+   "phase": "Construir",
+   "title": "Montar página inicial",
+   "status": "todo",
+   "src": "DECLARADO",
+   "p": 1,
+   "node": "proj_site",
+   "note": ""
+  },
+  {
+   "id": "t04",
+   "project": "site",
+   "phase": "Construir",
+   "title": "Formulário de contato",
+   "status": "todo",
+   "src": "ESTIMADO",
+   "p": 3,
+   "node": "proj_site",
+   "note": ""
+  },
+  {
+   "id": "t05",
+   "project": "site",
+   "phase": "Publicar",
+   "title": "Publicar e testar no celular",
+   "status": "todo",
+   "src": "PENDENTE",
+   "p": 2,
+   "node": "proj_site",
+   "note": ""
+  },
+  {
+   "id": "t06",
+   "project": "app",
+   "phase": "Validar",
+   "title": "Entrevistar 5 usuários",
+   "status": "todo",
+   "src": "PENDENTE",
+   "p": 1,
+   "node": "proj_app",
+   "note": ""
+  },
+  {
+   "id": "t07",
+   "project": "app",
+   "phase": "Validar",
+   "title": "Listar concorrentes",
+   "status": "doing",
+   "src": "DECLARADO",
+   "p": 2,
+   "node": "proj_app",
+   "note": ""
+  },
+  {
+   "id": "t08",
+   "project": "app",
+   "phase": "Protótipo",
+   "title": "Desenhar 3 telas",
+   "status": "todo",
+   "src": "ESTIMADO",
+   "p": 3,
+   "node": "proj_app",
+   "note": ""
+  }
+ ]
+}

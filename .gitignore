@@ -1,0 +1,10 @@
+# Dados reais e segredos: nunca versionar
+data/*
+!data/.gitkeep
+*.key
+.env
+.env.*
+node_modules/
+__pycache__/
+tests/shots/
+tools/mapping.json

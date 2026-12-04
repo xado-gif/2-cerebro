@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2° Cérebro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071a46'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23cdf23a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Navegação">
+    <div class="logo"><b>2° <i>Cérebro</i></b><small>Mapa visual</small></div>
+    <nav class="nav" id="nav">
+      <button data-v="tasks"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="t">Tarefas</span></button>
+      <button data-v="graph"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="t">Grafo</span></button>
+      <button data-v="catalog"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="t">Catálogo</span></button>
+      <button data-v="assistant"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="t">Assistente</span></button>
+      <button data-v="caixa"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="t">Visão CAIXA</span><span class="tag">reservada</span></button>
+      <button data-v="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="t">Configuração</span></button>
+    </nav>
+    <h6>Atalhos do chat</h6>
+    <div class="quick">
+      <button id="qCheckpoint" title="Copia o comando para você colar no chat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg><span class="t">Checkpoint</span></button>
+      <button id="qInbox" title="Copia o comando para você colar no chat"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg><span class="t">Organizar Inbox</span></button>
+    </div>
+    <div class="rail-foot">
+      <button class="themebtn" id="themeBtn" aria-label="Alternar tema"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="t" id="themeLbl">Tema: automático</span></button>
+      <div class="meta" id="metaLine"></div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="pagehead">
+      <div class="grow">
+        <div class="eyebrow" id="phEyebrow">2° Cérebro</div>
+        <h1 id="phTitle">Tarefas</h1>
+        <p class="lede" id="phLede"></p>
+      </div>
+    </header>
+
+    <main id="main" data-view="tasks">
+      <!-- ================= TAREFAS ================= -->
+      <section class="view v-tasks" data-v="tasks" aria-label="Tarefas">
+        <div class="stats" id="tStats"></div>
+        <div class="tbar">
+          <div class="seg" role="tablist" aria-label="Forma de ver as tarefas">
+            <button role="tab" id="tvProject" data-tv="project">Por projeto</button>
+            <button role="tab" id="tvBoard" data-tv="board">Quadro</button>
+            <button role="tab" id="tvTable" data-tv="table">Tabela</button>
+          </div>
+          <div class="searchbox">
+            <input class="field" id="tq" type="search" placeholder="Filtrar tarefas…" aria-label="Filtrar tarefas" autocomplete="off">
+            <button class="btn" id="tqClear" type="button">Limpar</button>
+          </div>
+          <select class="field s" id="tProj" aria-label="Projeto"></select>
+          <select class="field s" id="tStat" aria-label="Status">
+            <option value="">Todos os status</option><option value="todo">A fazer</option><option value="doing">Em andamento</option><option value="done">Concluídas</option>
+          </select>
+          <label class="inline" style="gap:6px"><input type="checkbox" id="tDone"> <span>Mostrar concluídas</span></label>
+          <span style="flex:1"></span>
+          <button class="btn" id="tCopy" type="button">Copiar em Markdown</button>
+          <button class="btn primary" id="tNew" type="button">+ Nova tarefa</button>
+        </div>
+        <div id="tBody"></div>
+        <p class="note2" id="tFoot"></p>
+      </section>
+
+      <!-- ================= GRAFO ================= -->
+      <section class="view v-graph" data-v="graph" aria-label="Grafo">
+        <aside class="sidebar collapsed" id="sidebar">
+          <button class="btn sb-toggle" id="sbToggle" aria-expanded="false">Filtros e busca</button>
+          <div class="sb-body">
+            <h3>Busca</h3>
+            <div class="searchbox">
+              <input class="field" id="q" type="search" placeholder="Buscar item, objetivo, pasta…" aria-label="Buscar no catálogo" autocomplete="off">
+              <button class="btn" id="qClear" type="button">Limpar</button>
+            </div>
+            <div class="hint" id="qHint">Enter abre o primeiro resultado. Esc ou Limpar apaga a busca.</div>
+            <div class="results" id="qRes" aria-live="polite"></div>
+
+            <h3>Domínios</h3>
+            <div id="domFilters"></div>
+
+            <h3>Conexões</h3>
+            <div class="row"><input type="checkbox" id="tStruct" checked><label for="tStruct">Estrutura de pastas</label></div>
+            <div class="row"><input type="checkbox" id="tRef" checked><label for="tRef">Referências entre notas</label></div>
+            <div class="row"><input type="checkbox" id="tAgent" checked><label for="tAgent">Agentes (lê / escreve)</label></div>
+            <div class="row"><input type="checkbox" id="tAgentNodes" checked><label for="tAgentNodes">Mostrar agentes</label></div>
+
+            <h3>Grafo local</h3>
+            <div class="row"><input type="checkbox" id="tLocal"><label for="tLocal">Só vizinhança do item aberto</label></div>
+            <div class="row"><label for="depth" class="cnt" style="flex:none">Profundidade</label>
+              <select id="depth" class="field" style="width:auto"><option>1</option><option selected>2</option><option>3</option></select></div>
+
+            <h3>Exibição</h3>
+            <div class="row"><label for="labels" class="cnt" style="flex:none">Rótulos</label>
+              <select id="labels" class="field" style="width:auto"><option value="auto">Automático</option><option value="all">Todos</option><option value="none">Nenhum</option></select></div>
+            <div class="row"><label for="fRep" class="cnt" style="flex:none;width:76px">Repulsão</label><input type="range" id="fRep" min="200" max="2400" value="1000"></div>
+            <div class="row"><label for="fLen" class="cnt" style="flex:none;width:76px">Distância</label><input type="range" id="fLen" min="40" max="200" value="90"></div>
+            <div class="row"><button class="btn" id="btnFit">Enquadrar</button><button class="btn" id="btnReheat">Reorganizar</button></div>
+
+            <h3>Legenda</h3>
+            <div class="legend" id="legend"></div>
+          </div>
+        </aside>
+        <section class="stage" id="stage" aria-label="Grafo de conexões do 2° Cérebro">
+          <canvas id="cv" role="img" aria-label="Grafo interativo. Use o painel à direita para ler os detalhes do item selecionado."></canvas>
+          <div class="count" id="visCount"></div>
+          <div class="tip" id="tip"></div>
+          <div class="overlay"><button class="btn" id="zin" aria-label="Aproximar">+</button><button class="btn" id="zout" aria-label="Afastar">−</button></div>
+        </section>
+      </section>
+
+      <!-- ================= CATÁLOGO ================= -->
+      <section class="view v-catalog" data-v="catalog" aria-label="Catálogo em tabela">
+        <div class="tools">
+          <input class="field" id="cq" type="search" placeholder="Filtrar catálogo…" aria-label="Filtrar catálogo">
+          <button class="btn" id="cClear" type="button">Limpar</button>
+          <select class="field" id="cDom" aria-label="Domínio"></select>
+          <select class="field" id="cKind" aria-label="Tipo"><option value="">Todos os tipos</option><option>raiz</option><option>dominio</option><option>pasta</option><option>nota</option><option>arquivo</option><option>agente</option></select>
+          <select class="field" id="cStatus" aria-label="Status"></select>
+          <select class="field" id="cSrc" aria-label="Origem do objetivo"><option value="">Toda origem</option><option>lido</option><option>inferido</option><option>listado</option><option>bloqueado</option></select>
+          <button class="btn" id="btnCsv">Exportar CSV</button>
+          <button class="btn" id="btnJson">Copiar JSON</button>
+          <span class="cnt" id="cCount" aria-live="polite"></span>
+        </div>
+        <table class="cat"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+      </section>
+
+      <!-- ================= ASSISTENTE ================= -->
+      <section class="view v-assistant" data-v="assistant" aria-label="Assistente">
+        <div class="chat">
+          <div class="status"><span class="dot" id="aiDot" style="background:var(--warn)"></span><span id="aiStatus"></span><span style="flex:1"></span><button class="btn sm ghost" id="chatClear" type="button">Limpar conversa</button></div>
+          <div class="sug" id="sug"></div>
+          <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+          <details class="how"><summary>Como funciona e como conectar a IA</summary>
+<p>Sem chave, o assistente faz busca por palavras-chave no catálogo e nas tarefas. Para respostas em texto, abra <b>Configuração</b> e informe a chave de API do seu provedor (ou o endereço de um servidor intermediário).</p>
+<p>Itens <b>confidenciais</b> nunca são enviados. Itens <b>sensíveis</b> vão sem o objetivo, a menos que você mude isso em Configuração. Contatos pessoais nunca fazem parte do catálogo.</p>
+<p>Formato usado com servidor intermediário (POST, JSON):</p>
+<pre>{ "question": "texto",
+  "history": [{"role":"user|assistant","text":"…"}],
+  "context": { "catalogVersion":"1.2",
+    "nodes":[{"id","label","kind","domain","path",
+              "objective","status","sens",
+              "connections":[{"id","label","rel"}]}],
+    "tasks":[{"id","title","project","phase","status"}] } }</pre>
+<p>Resposta esperada:</p>
+<pre>{ "answer": "texto",
+  "nodeIds": ["id1","id2"],
+  "citations": [{"id":"id1","why":"…"}] }</pre>
+          </details>
+          <form class="compose" id="chatForm">
+            <label class="sr" for="chatIn">Pergunta</label>
+            <textarea id="chatIn" rows="1" placeholder="Pergunte sobre o 2° Cérebro…"></textarea>
+            <button class="btn ghost" type="button" id="chatInClear">Limpar</button>
+            <button class="btn primary" type="submit">Enviar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= VISÃO CAIXA (reservada) ================= -->
+      <section class="view v-caixa" data-v="caixa" aria-label="Visão CAIXA">
+        <div class="lock">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <div class="eyebrow">Reservada</div>
+            <h2 style="margin:4px 0 8px;font-size:22px">Espaço para a Visão CAIXA</h2>
+            <p style="margin:0 0 10px;color:var(--muted)">Este arquivo não contém conteúdo corporativo. Quando você decidir o que pode entrar aqui, o espaço vira uma visão própria, no mesmo estilo de Tarefas.</p>
+            <ul style="margin:0;padding-left:18px;color:var(--muted)">
+              <li>Itens da pasta CAIXA continuam <b>confidenciais</b> e nunca são enviados à IA.</li>
+              <li>Só entram metadados que você autorizar (nome, status, próxima ação).</li>
+              <li>Nada de números, bases ou regras internas do trabalho.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slots" aria-hidden="true"><div class="slot">Indicadores</div><div class="slot">Entregas</div><div class="slot">Próximas ações</div></div>
+      </section>
+
+      <!-- ================= CONFIGURAÇÃO ================= -->
+      <section class="view v-settings" data-v="settings" aria-label="Configuração">
+        <div class="cards-grid">
+          <div class="scard wide" id="cardAI">
+            <h2>Motor de IA</h2>
+            <p>Escolha o provedor e informe sua chave de API. A chave não é gravada neste arquivo nem no Drive: fica só neste navegador.</p>
+            <div class="inline" style="margin-bottom:6px"><span class="dot" id="sDot" style="background:var(--warn)"></span><b id="sAiState"></b></div>
+            <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px">
+              <div>
+                <label class="l" for="sProv">Provedor</label>
+                <select class="field" id="sProv">
+                  <option value="anthropic">Anthropic (Claude)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="gemini">Google Gemini</option>
+                  <option value="compat">Outro (compatível com OpenAI)</option>
+                </select>
+                <label class="l" for="sModel">Modelo</label>
+                <input class="field" id="sModel" autocomplete="off" spellcheck="false">
+                <div id="sCustomBox" hidden>
+                  <label class="l" for="sCustom">URL base do provedor</label>
+                  <input class="field" id="sCustom" placeholder="https://servidor.exemplo.com/v1" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div>
+                <label class="l" for="sKey">Chave de API</label>
+                <div class="inline">
+                  <input class="field" id="sKey" type="password" autocomplete="off" spellcheck="false" placeholder="cole a chave aqui">
+                  <button class="btn" id="sKeyShow" type="button">Mostrar</button>
+                </div>
+                <div class="inline" style="margin-top:8px">
+                  <button class="btn primary" id="sKeySave" type="button">Salvar chave</button>
+                  <button class="btn danger" id="sKeyDel" type="button">Remover chave</button>
+                  <span class="cnt" id="sKeyState"></span>
+                </div>
+                <label class="l">Onde guardar</label>
+                <div class="radios">
+                  <label><input type="radio" name="kstore" value="session"><span>Só nesta aba<small>Some ao fechar a aba. Mais seguro (recomendado).</small></span></label>
+                  <label><input type="radio" name="kstore" value="local"><span>Neste navegador<small>Fica salva até você remover. Use só no seu computador.</small></span></label>
+                  <label><input type="radio" name="kstore" value="memory"><span>Não guardar<small>Vale até recarregar a página.</small></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="margin-top:14px"><input type="checkbox" id="sDirect"><label for="sDirect"><b>Permitir chamadas diretas do navegador para o provedor (modo pessoal)</b></label></div>
+            <div class="callout warn" style="margin:8px 0 4px">Com chamada direta, a chave trafega a partir deste navegador. Use uma chave exclusiva, com limite de gasto, e nunca em computador compartilhado. O caminho seguro para uso contínuo é um servidor intermediário que guarda a chave.</div>
+            <label class="l" for="sEndpoint">Servidor intermediário (opcional, tem prioridade)</label>
+            <input class="field" id="sEndpoint" placeholder="https://seu-servidor/api/chat" autocomplete="off" spellcheck="false">
+            <div class="inline" style="margin-top:14px"><button class="btn volt" id="sTest" type="button">Testar conexão</button><span id="sTestRes" class="cnt" aria-live="polite"></span></div>
+          </div>
+
+          <div class="scard">
+            <h2>Privacidade</h2>
+            <p>O que pode sair deste navegador quando a IA está ligada.</p>
+            <div class="row"><input type="checkbox" checked disabled id="sConf"><label for="sConf">Itens confidenciais nunca são enviados (fixo)</label></div>
+            <div class="row"><input type="checkbox" id="sSens"><label for="sSens">Enviar o objetivo de itens sensíveis</label></div>
+            <label class="l" for="sCtx">Itens de contexto por pergunta: <b id="sCtxV"></b></label>
+            <input type="range" id="sCtx" min="4" max="24" step="1">
+            <p class="hint">Menos itens = respostas mais baratas e menos dados enviados.</p>
+          </div>
+
+          <div class="scard">
+            <h2>Aparência</h2>
+            <p>Deixe do jeito que for mais confortável de ler.</p>
+            <label class="l" for="sTheme">Tema</label>
+            <select class="field" id="sTheme"><option value="auto">Automático (do sistema)</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
+            <label class="l" for="sDensity">Densidade</label>
+            <select class="field" id="sDensity"><option value="cozy">Confortável</option><option value="compact">Compacta</option></select>
+            <label class="l" for="sLabels">Rótulos do grafo</label>
+            <select class="field" id="sLabels"><option value="auto">Automático</option><option value="all">Todos</option><option value="none">Nenhum</option></select>
+            <div class="row" style="margin-top:12px"><input type="checkbox" id="sMotion"><label for="sMotion">Reduzir movimento (recarregue para o grafo)</label></div>
+          </div>
+
+          <div class="scard">
+            <h2>Atalhos do chat</h2>
+            <p>Os botões Checkpoint e Organizar Inbox copiam estes textos. Cole no chat para acionar a skill.</p>
+            <label class="l" for="sCmdCk">Texto do Checkpoint</label>
+            <input class="field" id="sCmdCk" autocomplete="off">
+            <label class="l" for="sCmdIn">Texto do Organizar Inbox</label>
+            <input class="field" id="sCmdIn" autocomplete="off">
+            <p class="hint" style="margin-top:10px">O HTML não escreve no Drive. Quem grava é o chat, depois da sua aprovação.</p>
+          </div>
+
+          <div class="scard">
+            <h2>Google Drive</h2>
+            <p>Lê uma pasta de notas Markdown direto do seu Drive (somente leitura, escopo drive.readonly). O catálogo é montado no seu navegador; nada passa por servidor.</p>
+            <div class="inline"><input class="field" id="sClientId" type="text" placeholder="Client ID do Google (termina em .apps.googleusercontent.com)" autocomplete="off"></div>
+            <div class="inline" style="margin-top:10px"><input class="field" id="sFolder" type="text" placeholder="Link ou ID da pasta do Drive" autocomplete="off"></div>
+            <div class="inline" style="margin-top:10px"><input class="field" id="sIgnore" type="text" placeholder="Pastas a ignorar, separadas por vírgula (ex.: 99 - ARQUIVO)" autocomplete="off"></div>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn" id="sGConnect" type="button">Conectar ao Google</button>
+              <button class="btn" id="sGSync" type="button" disabled>Sincronizar catálogo</button>
+              <button class="btn" id="sGOut" type="button">Desconectar</button>
+            </div>
+            <p class="hint" id="sGState" role="status">Não conectado.</p>
+          </div>
+
+          <div class="scard">
+            <h2>Dados deste navegador</h2>
+            <p>Suas tarefas editadas e preferências ficam aqui. A chave nunca entra na exportação.</p>
+            <div class="inline">
+              <button class="btn" id="sExp" type="button">Exportar configuração</button>
+              <label class="btn" for="sImp" style="cursor:pointer">Importar</label><input class="sr" id="sImp" type="file" accept="application/json">
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <label class="btn" for="sDataImp" style="cursor:pointer">Importar catalog.json + tasks.json</label><input class="sr" id="sDataImp" type="file" accept="application/json" multiple>
+              <button class="btn" id="sDataClear" type="button">Voltar aos arquivos data/</button>
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn" id="sResetTasks" type="button">Restaurar tarefas padrão</button>
+              <button class="btn danger" id="sWipe" type="button">Apagar tudo</button>
+            </div>
+          </div>
+
+          <div class="scard">
+            <h2>Sobre este mapa</h2>
+            <dl class="kv" id="sAbout"></dl>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Detalhes do item">
+        <div class="phead"><span class="eyebrow">Detalhes</span></div>
+        <div class="pbody" id="paneDetail"></div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlgNew">
+  <form method="dialog" id="fNew">
+    <h2>Nova tarefa</h2>
+    <label for="nTitle">O que precisa ser feito</label>
+    <input class="field" id="nTitle" required maxlength="160" autocomplete="off">
+    <label for="nProj">Projeto</label>
+    <select class="field" id="nProj"></select>
+    <label for="nPhase">Fase</label>
+    <input class="field" id="nPhase" list="phaseList" maxlength="60" autocomplete="off" placeholder="escolha ou crie uma fase">
+    <datalist id="phaseList"></datalist>
+    <label for="nStat">Status</label>
+    <select class="field" id="nStat"><option value="todo">A fazer</option><option value="doing">Em andamento</option></select>
+    <div class="acts"><button class="btn" type="button" id="nCancel">Cancelar</button><button class="btn primary" type="submit">Adicionar</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="boot" hidden>
+  <div class="bootbox">
+    <h1>2° Cérebro</h1>
+    <p>Não encontrei <code>data/catalog.json</code> nem os exemplos. Se você abriu o arquivo direto do disco, o navegador bloqueia a leitura. Duas saídas:</p>
+    <p>1) Rode <code>python3 -m http.server</code> na pasta do projeto e abra <code>http://localhost:8000/app/</code>.</p>
+    <p>2) Importe aqui os dois arquivos juntos (catalog.json e tasks.json):</p>
+    <label class="btn" for="bootImp" style="cursor:pointer">Importar arquivos</label><input class="sr" id="bootImp" type="file" accept="application/json" multiple>
+    <p id="bootMsg" class="hint"></p>
+  </div>
+</div>
+<script src="drive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

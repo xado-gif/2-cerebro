@@ -1,0 +1,159 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "catalog",
+ "type": "object",
+ "required": [
+  "meta",
+  "domains",
+  "nodes",
+  "links"
+ ],
+ "properties": {
+  "meta": {
+   "type": "object",
+   "required": [
+    "nome",
+    "versao",
+    "geradoEm"
+   ],
+   "properties": {
+    "nome": {
+     "type": "string"
+    },
+    "versao": {
+     "type": "string"
+    },
+    "geradoEm": {
+     "type": "string"
+    },
+    "fonte": {
+     "type": "string"
+    },
+    "nota": {
+     "type": "string"
+    },
+    "rootUrl": {
+     "type": "string"
+    },
+    "fonteOficial": {
+     "type": "string"
+    }
+   }
+  },
+  "domains": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "label",
+     "color"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "nodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "kind",
+     "domain",
+     "status",
+     "sens",
+     "src"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "raiz",
+       "dominio",
+       "pasta",
+       "nota",
+       "arquivo",
+       "agente"
+      ]
+     },
+     "domain": {
+      "type": "string"
+     },
+     "parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "drive": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "sens": {
+      "enum": [
+       "interna",
+       "sensivel",
+       "confidencial"
+      ]
+     },
+     "src": {
+      "enum": [
+       "lido",
+       "inferido",
+       "listado",
+       "bloqueado"
+      ]
+     },
+     "objective": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 3,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "tipo": {
+      "type": "string"
+     },
+     "texto": {
+      "type": "string"
+     },
+     "nos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}
