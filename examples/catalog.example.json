@@ -1,0 +1,309 @@
+{
+ "meta": {
+  "nome": "Exemplo — Catálogo",
+  "versao": "1.0",
+  "geradoEm": "2026-01-01",
+  "fonte": "Dados fictícios para demonstração",
+  "nota": "Nada aqui é real."
+ },
+ "domains": {
+  "root": {
+   "label": "Raiz",
+   "color": "#a78bfa"
+  },
+  "01": {
+   "label": "01 · Pessoal",
+   "color": "#f472b6"
+  },
+  "02": {
+   "label": "02 · Trabalho",
+   "color": "#f87171"
+  },
+  "03": {
+   "label": "03 · Projetos",
+   "color": "#4ade80"
+  },
+  "04": {
+   "label": "04 · Conhecimento",
+   "color": "#60a5fa"
+  },
+  "90": {
+   "label": "90 · Sistema",
+   "color": "#c084fc"
+  }
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "Início",
+   "kind": "raiz",
+   "domain": "root",
+   "parent": null,
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Porta de entrada do exemplo: explica as pastas e as regras do sistema."
+  },
+  {
+   "id": "d01",
+   "label": "01 - Pessoal",
+   "kind": "dominio",
+   "domain": "01",
+   "parent": "root",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Rotinas e metas pessoais (exemplo)."
+  },
+  {
+   "id": "d02",
+   "label": "02 - Trabalho",
+   "kind": "dominio",
+   "domain": "02",
+   "parent": "root",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Clientes e entregas fictícias."
+  },
+  {
+   "id": "d03",
+   "label": "03 - Projetos",
+   "kind": "dominio",
+   "domain": "03",
+   "parent": "root",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Projetos ativos do exemplo."
+  },
+  {
+   "id": "d04",
+   "label": "04 - Conhecimento",
+   "kind": "dominio",
+   "domain": "04",
+   "parent": "root",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Notas de estudo."
+  },
+  {
+   "id": "d90",
+   "label": "90 - Sistema",
+   "kind": "dominio",
+   "domain": "90",
+   "parent": "root",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Logs, regras e agentes."
+  },
+  {
+   "id": "metas",
+   "label": "Metas do ano",
+   "kind": "nota",
+   "domain": "01",
+   "parent": "d01",
+   "status": "definido",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Metas de exemplo para o ano, sem valores reais."
+  },
+  {
+   "id": "saude",
+   "label": "Saúde (privado)",
+   "kind": "nota",
+   "domain": "01",
+   "parent": "d01",
+   "status": "ativo",
+   "sens": "confidencial",
+   "src": "bloqueado",
+   "objective": ""
+  },
+  {
+   "id": "cliente_a",
+   "label": "Cliente A (fictício)",
+   "kind": "nota",
+   "domain": "02",
+   "parent": "d02",
+   "status": "ativo",
+   "sens": "sensivel",
+   "src": "inferido",
+   "objective": "Resumo fictício de um cliente de exemplo."
+  },
+  {
+   "id": "proj_site",
+   "label": "Projeto Site",
+   "kind": "nota",
+   "domain": "03",
+   "parent": "d03",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Criar um site simples. Tem fases e tarefas no quadro."
+  },
+  {
+   "id": "proj_app",
+   "label": "Projeto App",
+   "kind": "nota",
+   "domain": "03",
+   "parent": "d03",
+   "status": "planejamento",
+   "sens": "interna",
+   "src": "inferido",
+   "objective": "Ideia de aplicativo ainda em validação."
+  },
+  {
+   "id": "estudo_sql",
+   "label": "Estudo de SQL",
+   "kind": "nota",
+   "domain": "04",
+   "parent": "d04",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Anotações de estudo de SQL com exemplos."
+  },
+  {
+   "id": "estudo_dax",
+   "label": "Estudo de DAX",
+   "kind": "nota",
+   "domain": "04",
+   "parent": "d04",
+   "status": "pendente",
+   "sens": "interna",
+   "src": "inferido",
+   "objective": "Nota a completar sobre medidas e contexto."
+  },
+  {
+   "id": "regras",
+   "label": "Regras do sistema",
+   "kind": "nota",
+   "domain": "90",
+   "parent": "d90",
+   "status": "definido",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Convenções de nomes, status e classificação."
+  },
+  {
+   "id": "logs",
+   "label": "Logs",
+   "kind": "pasta",
+   "domain": "90",
+   "parent": "d90",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "listado",
+   "objective": ""
+  },
+  {
+   "id": "agente_checkpoint",
+   "label": "Agente de Checkpoint",
+   "kind": "agente",
+   "domain": "90",
+   "parent": "d90",
+   "status": "ativo",
+   "sens": "interna",
+   "src": "lido",
+   "objective": "Registra decisões e pendências ao fim de cada conversa."
+  }
+ ],
+ "links": [
+  [
+   "root",
+   "d01"
+  ],
+  [
+   "root",
+   "d02"
+  ],
+  [
+   "root",
+   "d03"
+  ],
+  [
+   "root",
+   "d04"
+  ],
+  [
+   "root",
+   "d90"
+  ],
+  [
+   "d01",
+   "metas"
+  ],
+  [
+   "d01",
+   "saude"
+  ],
+  [
+   "d02",
+   "cliente_a"
+  ],
+  [
+   "d03",
+   "proj_site"
+  ],
+  [
+   "d03",
+   "proj_app"
+  ],
+  [
+   "d04",
+   "estudo_sql"
+  ],
+  [
+   "d04",
+   "estudo_dax"
+  ],
+  [
+   "d90",
+   "regras"
+  ],
+  [
+   "d90",
+   "logs"
+  ],
+  [
+   "d90",
+   "agente_checkpoint"
+  ],
+  [
+   "proj_site",
+   "metas",
+   "referencia"
+  ],
+  [
+   "proj_app",
+   "estudo_sql",
+   "depende de"
+  ],
+  [
+   "agente_checkpoint",
+   "logs",
+   "escreve"
+  ],
+  [
+   "agente_checkpoint",
+   "regras",
+   "lê"
+  ],
+  [
+   "cliente_a",
+   "proj_site",
+   "origem"
+  ]
+ ],
+ "issues": [
+  {
+   "tipo": "pendente",
+   "texto": "Nota de DAX incompleta (exemplo).",
+   "nos": [
+    "estudo_dax"
+   ]
+  }
+ ]
+}

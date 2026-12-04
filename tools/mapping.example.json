@@ -1,0 +1,21 @@
+{
+  "nome": "Meu 2° Cérebro — Catálogo",
+  "versao": "1.0",
+  "rootLabel": "Início",
+  "rootUrl": "",
+  "ignore": ["99 - ARQUIVO", "_to_delete"],
+  "fields": {
+    "status": ["status"],
+    "sens": ["sensibilidade", "sens"],
+    "src": ["classificacao", "src"],
+    "objective": ["objetivo", "objective", "description"]
+  },
+  "values": {
+    "status": {"em andamento": "ativo", "rascunho": "ideia"},
+    "sens": {"sensível": "sensivel", "privado": "confidencial", "publico": "interna"}
+  },
+  "defaults": {"status": "ativo", "sens": "interna", "src": "inferido"},
+  "domains": {
+    "01 - Pessoal": {"label": "01 · Pessoal", "color": "#f472b6"}
+  }
+}

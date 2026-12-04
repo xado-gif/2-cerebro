@@ -1,0 +1,113 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "tasks",
+ "type": "object",
+ "required": [
+  "projects",
+  "tasks"
+ ],
+ "properties": {
+  "projects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "status",
+     "phases"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "area": {
+      "type": "string"
+     },
+     "node": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "phases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "sens": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "tasks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "project",
+     "phase",
+     "title",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "project": {
+      "type": "string"
+     },
+     "phase": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "todo",
+       "doing",
+       "done"
+      ]
+     },
+     "src": {
+      "enum": [
+       "CONFIRMADO",
+       "DECLARADO",
+       "ESTIMADO",
+       "HIPÓTESE",
+       "PENDENTE",
+       "OBSOLETO"
+      ]
+     },
+     "p": {
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "node": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
